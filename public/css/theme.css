@@ -1,0 +1,152 @@
+/* Theme: design tokens for light and dark mode (load first) */
+:root {
+  color-scheme: light;
+  --hdr: 64px;
+  --side: 420px;
+
+  /* Brand palette */
+  --p: #00853e;
+  --p-dk: #006b32;
+  --p-tint: #e6f3ec;
+  --p-soft: #f3f9f5;
+  --y: #fcb913;
+  --y-soft: #fff4d6;
+  --bg: #f1f4f2;
+  --bd: #dde4df;
+  --tx: #26302b;
+  --mu: #5c6a63;
+  --g: #00853e;
+  --r: #b42318;
+  --o: #b54708;
+  --b: #00853e;
+
+  /* Surfaces and controls */
+  --surface: #ffffff;
+  --surface-2: #f3f9f5;
+  --input-bd: #c3ccc7;
+  --link: #00853e;
+  --on-p: #ffffff;
+  --btn: #00853e;
+  --btn-hover: #006b32;
+  --btn-alt-bg: #e6f3ec;
+  --btn-alt-tx: #006b32;
+  --danger: #b42318;
+  --focus: #fcb913;
+  --shadow: 0 1px 2px rgba(21, 25, 28, 0.05), 0 2px 8px rgba(21, 25, 28, 0.04);
+
+  /* Header */
+  --hdr-bg: #006b32;
+  --hdr-tx: #ffffff;
+  --hdr-mu: #cfe8d9;
+  --hdr-line: rgba(255, 255, 255, 0.28);
+  --hdr-pill-bg: #fcb913;
+  --hdr-pill-tx: #15191c;
+
+  /* Notices */
+  --warn-bg: #fff4d6;
+  --warn-bd: #f3d27a;
+  --warn-tx: #6b4a00;
+  --danger-bg: #fdf0ee;
+  --danger-tx: #b42318;
+  --empty-bd: #c3d4c9;
+  --toast-bg: #15191c;
+  --toast-tx: #ffffff;
+  --scrim: rgba(10, 25, 17, 0.5);
+  --track-off: #d5ddd8;
+  --ring-soft: #cfe8d9;
+
+  /* Status colours (charts, dots, edges) */
+  --c-pending: #fcb913;
+  --c-progress: #00853e;
+  --c-hold: #8a9690;
+  --c-revision: #d9631a;
+  --c-approval: #2b7a9b;
+  --c-closed: #7ab648;
+  --c-overdue: #b42318;
+  --c-idle: #cfd8d3;
+
+  /* Status pills */
+  --st-pending-bg: #fff0c2;  --st-pending-tx: #6b4a00;
+  --st-progress-bg: #dcefe3; --st-progress-tx: #005a2a;
+  --st-hold-bg: #e8ecea;     --st-hold-tx: #44504a;
+  --st-revision-bg: #fde6d6; --st-revision-tx: #8a3c0c;
+  --st-approval-bg: #dbeaf3; --st-approval-tx: #1d4f68;
+  --st-closed-bg: #e6f3d8;   --st-closed-tx: #3b6a14;
+  --tag-rush-bg: #ece4f7;    --tag-rush-tx: #4b2f7a;
+  --tag-late-bg: #fbdedb;    --tag-late-tx: #8f1d14;
+  --tag-exec-bg: #e1e9fb;    --tag-exec-tx: #1f3f8a;
+  --tag-act-bg: #fff0c2;     --tag-act-tx: #6b4a00;
+  --ok-bg: #e9f6ee;          --ok-bd: #a9d9bd;          --ok-tx: #0b5a2c;
+  --radius: 12px;
+
+  /* Legacy aliases used across the stylesheets */
+  --teal-900: var(--hdr-bg);
+  --teal-700: var(--p);
+  --teal-100: var(--p-tint);
+  --line: var(--bd);
+  --ink: var(--tx);
+  --muted: var(--mu);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --p: #4cc283;
+  --p-dk: #00853e;
+  --p-tint: #213a2d;
+  --p-soft: #1e2a24;
+  --y: #fcb913;
+  --y-soft: #3a2f0d;
+  --bg: #1a211e;
+  --bd: #33403a;
+  --tx: #dbe4de;
+  --mu: #a9b7af;
+
+  --surface: #232c28;
+  --surface-2: #29332e;
+  --input-bd: #475750;
+  --link: #6fd6a0;
+  --on-p: #ffffff;
+  --btn: #1f9a57;
+  --btn-hover: #27ab63;
+  --btn-alt-bg: #2e4338;
+  --btn-alt-tx: #bfe9d0;
+  --danger: #c4372b;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 4px 14px rgba(0, 0, 0, 0.18);
+
+  --hdr-bg: #16372a;
+  --hdr-tx: #e8f0eb;
+  --hdr-mu: #9fc4af;
+  --hdr-line: rgba(255, 255, 255, 0.22);
+
+  --warn-bg: #2f2710;
+  --warn-bd: #6b5516;
+  --warn-tx: #f5d77a;
+  --danger-bg: #2c1714;
+  --danger-tx: #ff8a7d;
+  --empty-bd: #3a4640;
+  --toast-bg: #dbe4de;
+  --toast-tx: #15191c;
+  --scrim: rgba(0, 0, 0, 0.6);
+  --track-off: #44524b;
+  --ring-soft: #2a4a39;
+
+  --c-progress: #4cc283;
+  --c-hold: #7d8a84;
+  --c-revision: #f0803a;
+  --c-approval: #4aa6cc;
+  --c-closed: #98d05f;
+  --c-overdue: #f0645a;
+  --c-idle: #44524b;
+
+  --st-pending-bg: #3a2f0d;  --st-pending-tx: #fcd45c;
+  --st-progress-bg: #1d3a2a; --st-progress-tx: #7ee0aa;
+  --st-hold-bg: #29322e;     --st-hold-tx: #b4c0ba;
+  --st-revision-bg: #3d2314; --st-revision-tx: #ffb27d;
+  --st-approval-bg: #172f3b; --st-approval-tx: #8fd0ee;
+  --st-closed-bg: #263a16;   --st-closed-tx: #b7e68a;
+  --tag-rush-bg: #2d2342;    --tag-rush-tx: #cdb8f5;
+  --tag-late-bg: #3d1b17;    --tag-late-tx: #ffa89f;
+  --tag-exec-bg: #202b49;    --tag-exec-tx: #aac2ff;
+  --tag-act-bg: #3a2f0d;     --tag-act-tx: #fcd45c;
+  --ok-bg: #173325;          --ok-bd: #2c6a47;          --ok-tx: #8be0b2;
+}

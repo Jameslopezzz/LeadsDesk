@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>LeadsDesk | Marketing UAT</title>
+    <meta name="theme-color" content="#006b32" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+    <script src="js/core/theme-init.js"></script>
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/forms.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="css/auth.css" />
+    <link rel="stylesheet" href="css/interactions.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <!-- Icon sprite: <svg class="ico"><use href="#i-name"/></svg> -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 010 6.8M18 14.3c2.2.7 3.5 2.6 3.5 5.7"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h9"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+      <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A9.6 9.6 0 0112 5c6.4 0 10 7 10 7a17 17 0 01-3.2 4M6.5 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 004.1-.9M9.9 9.9a3 3 0 004.2 4.2"/></symbol>
+      <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+      <symbol id="i-user-plus" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-3.9 3.1-6.5 7-6.5s7 2.6 7 6.5M19 8v6M16 11h6"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+    </svg>
+
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header>
+      <button id="menuBtn" class="menu-btn" aria-label="Menu" aria-controls="nav" aria-expanded="false" data-action="toggleNav">
+        <svg class="ico" aria-hidden="true"><use href="#i-menu" /></svg>
+      </button>
+      <div class="brand">
+        <h2>LeadsDesk Metamorph / Marketing Creatives</h2>
+        <small>Marketing request service desk</small>
+      </div>
+      <div id="userbar" hidden>
+        <button type="button" class="userchip" data-action="go" data-page="Account" title="My account">
+          <span class="avatar" id="userAvatar" aria-hidden="true"></span>
+          <span class="userchip-text"><b id="userName"></b><small id="userRole"></small></span>
+        </button>
+        <button type="button" class="hdr-btn" data-action="logout" title="Sign out"><svg class="ico" aria-hidden="true"><use href="#i-logout" /></svg><span>Sign out</span></button>
+      </div>
+      <button id="themeBtn" class="theme-btn" type="button" aria-label="Switch to dark mode" title="Toggle light / dark mode" data-action="toggleTheme">
+        <svg class="ico i-moon" aria-hidden="true"><use href="#i-moon" /></svg>
+        <svg class="ico i-sun" aria-hidden="true"><use href="#i-sun" /></svg>
+      </button>
+    </header>
+
+    <div class="shell">
+      <!-- Sidebar: an item shows only if the user holds one of its data-perm permissions. -->
+      <nav id="nav" aria-label="Main navigation">
+        <div class="nav-who"><span class="nav-role" id="navRole"></span><span class="nav-name" id="navName"></span></div>
+        <div class="nav-group" role="group" aria-label="Workspace">
+          <div class="nav-title">Workspace</div>
+          <button class="navlink" data-action="go" data-page="Dashboard" data-perm="dashboard.requestor dashboard.employee dashboard.admin"><svg class="ico" aria-hidden="true"><use href="#i-dashboard" /></svg>Dashboard</button>
+          <button class="navlink" data-action="go" data-page="New Request" data-perm="ticket.create"><svg class="ico" aria-hidden="true"><use href="#i-plus" /></svg>New Request</button>
+          <button class="navlink" data-action="go" data-page="Pending Requests" data-perm="ticket.claim"><svg class="ico" aria-hidden="true"><use href="#i-clock" /></svg>Pending Requests<span class="nav-badge" id="navPendingBadge" hidden title="Requests waiting to be claimed"></span></button>
+          <button class="navlink" data-action="go" data-page="Tickets" data-perm="ticket.view.own ticket.view.all"><svg class="ico" aria-hidden="true"><use href="#i-list" /></svg><span id="navTickets">Requests</span><span class="nav-badge" id="navTicketsBadge" hidden></span></button>
+          <button class="navlink" data-action="go" data-page="Usage" data-perm="usage.view"><svg class="ico" aria-hidden="true"><use href="#i-layers" /></svg>Rush &amp; Revisions</button>
+        </div>
+        <div class="nav-group" role="group" aria-label="Insights">
+          <div class="nav-title">Insights</div>
+          <button class="navlink" data-action="go" data-page="Analytics" data-perm="analytics.view"><svg class="ico" aria-hidden="true"><use href="#i-chart" /></svg>Analytics</button>
+        </div>
+        <div class="nav-group" role="group" aria-label="Administration">
+          <div class="nav-title">Administration</div>
+          <button class="navlink" data-action="go" data-page="System Settings" data-perm="settings.policies settings.catalog settings.calendar settings.lists"><svg class="ico" aria-hidden="true"><use href="#i-sliders" /></svg>System Settings</button>
+          <button class="navlink" data-action="go" data-page="User Management" data-perm="users.view"><svg class="ico" aria-hidden="true"><use href="#i-users" /></svg>User Management<span class="nav-badge" id="navUsersBadge" hidden title="Sign-ups waiting for approval"></span></button>
+        </div>
+        <div class="nav-group" role="group" aria-label="Help">
+          <div class="nav-title">Help</div>
+          <button class="navlink" data-action="go" data-page="UAT Feedback" data-perm="feedback.submit"><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg>UAT Feedback</button>
+          <button class="navlink" data-action="go" data-page="Account"><svg class="ico" aria-hidden="true"><use href="#i-user" /></svg>My Account</button>
+        </div>
+        <div class="nav-foot"><button class="navlink" data-action="logout"><svg class="ico" aria-hidden="true"><use href="#i-logout" /></svg>Sign out</button></div>
+      </nav>
+      <main id="main" tabindex="-1"></main>
+    </div>
+    <div id="navscrim" data-action="closeNav"></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <!-- ===================== PAGE TEMPLATES ===================== -->
+
+    <template id="tpl-loading"><p class="muted loading">Loading…</p></template>
+
+    <template id="tpl-login">
+      <div class="auth">
+        <aside class="auth-brand">
+          <h1>LeadsDesk</h1>
+          <p>The Marketing request service desk.</p>
+          <ul class="auth-points">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-send" /></svg><span>Submit marketing requests in a few clicks</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-clock" /></svg><span>Follow every request and its due date from start to finish</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-shield" /></svg><span>Accounts are created by an administrator</span></li>
+          </ul>
+        </aside>
+        <div class="auth-card">
+          <div id="panel-signin">
+            <h2>Welcome back</h2>
+            <p class="muted">Sign in with your work email address and password.</p>
+            <div class="notice ok" id="lg-notice" role="status" hidden></div>
+            <form data-submit="login">
+              <label for="lg-user">Email address</label>
+              <input id="lg-user" type="email" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="name@company.com" maxlength="190" required />
+              <label for="lg-pass">Password</label>
+              <div class="pw">
+                <input id="lg-pass" type="password" autocomplete="current-password" required />
+                <button type="button" class="pw-toggle" data-action="togglePw" aria-label="Show password"><svg class="ico i-eye" aria-hidden="true"><use href="#i-eye" /></svg><svg class="ico i-eye-off" aria-hidden="true"><use href="#i-eye-off" /></svg></button>
+              </div>
+              <p class="form-error" id="lg-error" role="alert" hidden></p>
+              <div class="actions"><button id="lg-btn">Sign in</button></div>
+            </form>
+            <p class="auth-switch">Need an account? Ask your LeadsDesk administrator.</p>
+          </div>
+
+        </div>
+      </div>
+    </template>
+
+    <template id="tpl-denied">
+      <section><h2>Access denied</h2><p data-text="message"></p></section>
+    </template>
+
+    <template id="tpl-account">
+      <div class="page-head"><div><h1>My account</h1><p class="muted">Your profile and password.</p></div></div>
+      <section>
+        <h2>Profile</h2>
+        <div class="facts">
+          <div class="fact"><span>Name</span><b data-text="name"></b></div>
+          <div class="fact"><span>Email</span><b data-text="email"></b></div>
+          <div class="fact"><span>Role</span><b data-text="role"></b></div>
+          <div class="fact"><span>Department</span><b data-text="dep"></b></div>
+          <div class="fact"><span>Position</span><b data-text="position"></b></div>
+        </div>
+      </section>
+      <section>
+        <h2>Change password</h2>
+        <form data-submit="changePassword" style="max-width:420px">
+          <label for="pw-current">Current password</label>
+          <input id="pw-current" type="password" autocomplete="current-password" required />
+          <label for="pw-new">New password (8+ characters)</label>
+          <input id="pw-new" type="password" autocomplete="new-password" minlength="8" required />
+          <label for="pw-confirm">Confirm new password</label>
+          <input id="pw-confirm" type="password" autocomplete="new-password" minlength="8" required />
+          <div class="actions"><button>Update password</button></div>
+        </form>
+      </section>
+    </template>
+
+    <!-- ---------- New request ---------- -->
+    <template id="tpl-new-request">
+      <div class="page-head"><div><h1>New request</h1><p class="muted">Tell Marketing what you need. Fields marked * are required.</p></div></div>
+      <section>
+        <form id="req" data-submit="createTicket">
+          <h2 class="step-title"><span class="num">1</span>Who is this for?</h2>
+          <div class="grid">
+            <div><label for="person">Requester name *</label><input id="person" required /></div>
+            <div><label for="dep">Department *</label><select id="dep"></select></div>
+            <div id="posWrap"><label for="position">Position / job title</label><input id="position" maxlength="100" placeholder="e.g. IT Executive" /></div>
+          </div>
+          <h2 class="step-title"><span class="num">2</span>What do you need?</h2>
+          <div class="grid">
+            <div><label for="cat">Project type *</label><select id="cat" data-change="materials"></select></div>
+            <div><label for="mat">Material *</label><select id="mat" data-change="fields"></select></div>
+          </div>
+          <div id="matInfo" class="notice" hidden>
+            <b id="matLead"></b> <span id="matNote"></span>
+            <p id="matBrief"></p>
+          </div>
+          <div class="grid" id="fieldGrid"></div>
+          <small class="muted" id="matHint" hidden>Incomplete requests can be submitted; the SLA starts after validation.</small>
+          <h2 class="step-title"><span class="num">3</span>Details</h2>
+          <label for="subject">Request title *</label><input id="subject" maxlength="200" required />
+          <div class="grid">
+            <div><label for="url">Reference URL</label><input id="url" type="url" placeholder="https://" /></div>
+            <div><label for="files">Attachments (file names recorded only)</label><input id="files" type="file" multiple /></div>
+          </div>
+          <label class="check"><input id="rush" type="checkbox" /> Rush request</label>
+          <div class="formbar">
+            <button id="submitBtn"><svg class="ico" aria-hidden="true"><use href="#i-send" /></svg>Submit for validation</button>
+            <button type="button" class="alt" data-action="go" data-page="Dashboard">Cancel</button>
+            <p class="muted">Marketing will validate your request before the SLA clock starts.</p>
+          </div>
+        </form>
+      </section>
+    </template>
+    <template id="tpl-field-input"><div><label></label><input /></div></template>
+
+    <!-- ---------- Pending Requests (unclaimed) ---------- -->
+    <template id="tpl-pending">
+      <div class="page-head">
+        <div><h1>Pending requests</h1><p class="muted">New requests from every department wait here until a Marketing employee claims them. Claim one to start working on it.</p></div>
+      </div>
+      <section>
+        <div class="toolbar">
+          <div class="search"><svg class="ico" aria-hidden="true"><use href="#i-search" /></svg><input id="pq" type="search" placeholder="Search by ID, title, requester or department" aria-label="Search pending requests" data-input="pendingFilter" /></div>
+          <select id="pdep" data-change="pendingFilter" aria-label="Department"><option value="">All departments</option></select>
+          <label class="check"><input id="pover" type="checkbox" data-change="pendingFilter" /> Overdue only</label>
+        </div>
+        <p class="muted" id="pcount" aria-live="polite"></p>
+        <div id="pendingRows" class="rqlist"></div>
+        <p class="empty" id="pempty" hidden>No requests are waiting to be claimed. New submissions will appear here automatically.</p>
+      </section>
+    </template>
+
+    <!-- ---------- Requests list + detail ---------- -->
+    <template id="tpl-tickets">
+      <div class="page-head">
+        <div><h1 id="ticketsTitle"></h1><p class="muted" id="ticketsSub"></p></div>
+        <div class="page-actions"><button data-action="go" data-page="New Request" data-perm="ticket.create"><svg class="ico" aria-hidden="true"><use href="#i-plus" /></svg>New request</button></div>
+      </div>
+      <section>
+        <div class="toolbar">
+          <div class="search"><svg class="ico" aria-hidden="true"><use href="#i-search" /></svg><input id="tq" type="search" placeholder="Search by ID, title, requester or position" aria-label="Search requests" data-input="ticketFilter" /></div>
+          <select id="tdep" data-change="ticketFilter" aria-label="Department"><option value="">All departments</option></select>
+          <label class="check" id="trushWrap"><input id="trush" type="checkbox" data-change="ticketFilter" /> Rush only</label>
+          <label class="check" id="toverWrap"><input id="tover" type="checkbox" data-change="ticketFilter" /> Overdue only</label>
+          <select id="tsort" data-change="ticketFilter" aria-label="Sort requests"><option value="recent">Newest first</option><option value="oldest">Oldest first</option><option value="title">Title A–Z</option><option value="status">By status</option><option value="requester">By requester</option></select>
+          <label class="check" id="texecWrap"><input id="texec" type="checkbox" data-change="ticketFilter" /> Executive requests</label>
+        </div>
+        <div class="chips" id="ticketChips" role="group" aria-label="Filter by status"></div>
+        <p class="muted" id="tcount" aria-live="polite"></p>
+        <div id="ticketRows" class="rqlist"></div>
+        <p class="empty" id="tempty" hidden></p>
+        <div class="actions" id="tpager" hidden></div>
+      </section>
+    </template>
+
+    <template id="tpl-ticket-detail">
+      <div class="page-head">
+        <div>
+          <button type="button" class="ghost sm back" data-action="backToList"><svg class="ico" aria-hidden="true"><use href="#i-arrow-left" /></svg>Back to <span data-text="backLabel"></span></button>
+          <h1><span data-text="id"></span> · <span data-text="subject"></span></h1>
+          <div class="badges" data-slot="badges"></div>
+        </div>
+        <div class="page-actions"><button type="button" class="alt" data-block="nextBtn" data-action="nextAction" hidden>Next request needing action<svg class="ico" aria-hidden="true"><use href="#i-arrow-right" /></svg></button></div>
+      </div>
+
+      <section>
+        <p class="muted" data-text="materialLine"></p>
+        <div class="facts">
+          <div class="fact"><span>Status</span><b data-text="status"></b></div>
+          <div class="fact"><span>SLA target</span><b data-text="target"></b></div>
+          <div class="fact"><span>Deadline</span><b data-text="deadline"></b></div>
+          <div class="fact"><span>Revisions</span><b data-text="revisions"></b></div>
+          <div class="fact"><span>Requester</span><b data-text="requester"></b><small class="muted" data-text="requesterSub"></small></div>
+          <div class="fact"><span>Submitted</span><b data-text="submitted"></b></div>
+          <div class="fact"><span>Claimed by</span><b data-text="claimedBy"></b></div>
+        </div>
+        <p><b>Reference:</b> <span data-slot="reference"></span></p>
+        <p><b>Attachments:</b> <span data-text="attachments"></span></p>
+        <div class="notice" data-block="readonly" hidden>You can view this request. Only Marketing staff can update it.</div>
+        <div class="notice" data-block="claimedElsewhere" hidden>This request is being handled by <b data-text="claimedByName"></b>. Only they, a supervisor or an administrator can update it.</div>
+      </section>
+
+      <section class="todo" data-block="claim" hidden>
+        <h2>Claim this request</h2>
+        <p class="hint">Nobody is handling this request yet. Claim it to take it on; it then leaves the Pending Requests list for everyone else.</p>
+        <form data-submit="claimTicket">
+          <div data-block="claimSla" hidden>
+            <div class="warn">The SLA for this material is <b>TBD – Pending Marketing Confirmation</b>. Enter the estimated SLA days before you claim it.</div>
+            <label for="claimDays">Estimated SLA days (working days) *</label>
+            <input type="number" min="1" max="365" step="1" id="claimDays" inputmode="numeric" />
+          </div>
+          <div class="actions"><button>Claim request</button></div>
+        </form>
+      </section>
+
+      <section data-block="manage" hidden>
+        <h2>Process this request</h2>
+        <p class="hint" data-text="processHint"></p>
+        <div data-block="agreedWrap" hidden>
+          <label for="agreed">Agreed lead time (working days; UAT assumption)</label>
+          <input type="number" min="1" max="365" id="agreed" />
+        </div>
+        <div data-block="triage" hidden>
+          <div class="warn">2-day triage target, not completion. Record triage and agree production target below.</div>
+          <label for="production">Agreed production days</label>
+          <input type="number" min="1" max="365" id="production" />
+          <label for="triageComment">Triage decision / comments *</label>
+          <textarea id="triageComment"></textarea>
+          <div class="actions"><button type="button" data-action="triage">Record triage and start production SLA</button></div>
+        </div>
+        <form data-submit="transition" data-block="transitionForm" hidden>
+          <label for="next">What happens next?</label>
+          <select id="next" data-change="transitionExtra"></select>
+          <div id="holdExtra" hidden>
+            <label for="reason">Hold reason *</label><select id="reason"></select>
+            <label for="reasonDetail">Additional reason / details</label><input id="reasonDetail" />
+            <label for="holdDays">How long will it stay on hold? (working days) *</label>
+            <input id="holdDays" type="number" min="1" max="30" step="1" value="1" inputmode="numeric" />
+            <p class="muted small">The SLA clock is paused for this long. When the time is up the SLA days continue automatically and you can put the request on hold again if you still need to.</p>
+          </div>
+          <div id="closeExtra" hidden><label for="approver">Named approver *</label><input id="approver" /></div>
+          <label for="comment">Action taken / comments *</label>
+          <textarea id="comment" required placeholder="Briefly say what you did or what is needed. The requester can read this."></textarea>
+          <label for="actor">Handled by</label>
+          <input id="actor" readonly />
+          <div class="actions"><button>Update request</button></div>
+        </form>
+      </section>
+
+      <section>
+        <h2>Request information</h2>
+        <form data-submit="saveAnswers">
+          <div class="grid" id="answerGrid"></div>
+          <div class="actions"><button class="alt" data-block="saveAnswers" hidden>Save request information</button></div>
+        </form>
+      </section>
+
+      <section data-block="attach" hidden>
+        <h2>Add attachments</h2>
+        <form data-submit="addAttachments">
+          <label for="addfiles">Supporting files (file names recorded only)</label>
+          <input id="addfiles" type="file" multiple required />
+          <div class="actions"><button class="alt">Add attachments</button></div>
+        </form>
+      </section>
+
+      <section data-block="respond" hidden>
+        <h2>Respond to revision request</h2>
+        <div class="warn">Marketing has requested a revision. Your response is added to the activity history.</div>
+        <form data-submit="respond">
+          <label for="revresp">Your response *</label><textarea id="revresp" required></textarea>
+          <label for="revfiles">Attach supporting files (optional)</label><input id="revfiles" type="file" multiple />
+          <div class="actions"><button>Send response</button></div>
+        </form>
+      </section>
+
+      <section>
+        <h2>Activity history</h2>
+        <div id="history"></div>
+      </section>
+
+      <section data-block="reassign" hidden>
+        <h2>Request owner</h2>
+        <form data-submit="reassignOwner">
+          <label for="owner">Owner (can view this request as a Requestor)</label>
+          <select id="owner"></select>
+          <div class="actions"><button class="alt">Reassign owner</button></div>
+        </form>
+      </section>
+    </template>
+    <template id="tpl-history-item">
+      <div class="tl-item"><div><b data-text="status"></b> <span class="muted">· <span data-text="when"></span> · <span data-text="actor"></span></span></div><p data-text="comment"></p><p class="muted" data-block="files" hidden>Attachments: <span data-text="files"></span></p></div>
+    </template>
+
+    <!-- ---------- Rush & Revision usage (own department) ---------- -->
+    <template id="tpl-usage">
+      <div class="page-head">
+        <div><h1>Rush &amp; revision usage</h1><p class="muted" id="usageSub"></p></div>
+      </div>
+      <section>
+        <div class="toolbar">
+          <label for="usageMonth">Month submitted</label>
+          <input id="usageMonth" type="month" data-change="usageFilter" />
+          <label class="check"><input id="usageAll" type="checkbox" data-change="usageFilter" /> All time</label>
+          <select id="usageDep" data-change="usageFilter" aria-label="Department" hidden></select>
+        </div>
+        <div id="usageStats"></div>
+      </section>
+      <section>
+        <h2>Rush requests</h2>
+        <p class="muted" id="usageRushNote"></p>
+        <div id="usageRush"></div>
+      </section>
+      <section>
+        <h2>Requests that used revisions</h2>
+        <p class="muted" id="usageRevNote"></p>
+        <div id="usageRev"></div>
+      </section>
+    </template>
+
+    <!-- ---------- Analytics ---------- -->
+    <template id="tpl-analytics">
+      <div class="page-head"><div><h1>Analytics</h1><p class="muted">Rush usage and requester activity.</p></div></div>
+      <section>
+        <h2>Rush requests by department</h2>
+        <label for="reportMonth">Month</label>
+        <input id="reportMonth" type="month" data-change="report" />
+        <div class="table"><table><thead><tr><th>Department</th><th>Rush used</th><th>Remaining</th></tr></thead><tbody id="reportRows"></tbody></table></div>
+      </section>
+      <section>
+        <h2>Requester activity</h2>
+        <div class="table"><table><thead><tr><th>Requester</th><th>Department</th><th>Material</th><th>Status</th><th>Rush</th></tr></thead><tbody id="activityRows"></tbody></table></div>
+      </section>
+    </template>
+    <template id="tpl-report-row"><tr><td data-text="dep"></td><td data-text="used"></td><td data-text="left"></td></tr></template>
+    <template id="tpl-activity-row"><tr><td data-text="person"></td><td data-text="dep"></td><td data-text="material"></td><td data-text="status"></td><td data-text="rush"></td></tr></template>
+
+    <!-- ---------- System settings ---------- -->
+    <template id="tpl-settings">
+      <div class="page-head"><div><h1>System settings</h1><p class="muted">Policies, catalog, calendar and master lists.</p></div></div>
+      <div class="tabs" id="settingTabs" role="group" aria-label="Settings sections">
+          <button data-action="setting" data-setting="Policies" data-perm="settings.policies">Policies</button>
+          <button data-action="setting" data-setting="Catalog" data-perm="settings.catalog">Catalog</button>
+          <button data-action="setting" data-setting="Calendar" data-perm="settings.calendar">Calendar</button>
+          <button data-action="setting" data-setting="Master Lists" data-perm="settings.lists">Master Lists</button>
+      </div>
+      <div id="settingBody"></div>
+    </template>
+
+    <template id="tpl-set-policies">
+      <section>
+        <h3>SLA &amp; request policies</h3>
+        <form data-submit="savePolicies">
+          <div class="grid">
+            <div><label for="limit">Rush limit per department / month</label><input id="limit" type="number" min="0" max="100" required /></div>
+            <div><label for="revs">Included revisions</label><input id="revs" type="number" min="0" max="100" required /></div>
+          </div>
+          <p class="muted">Rush does not shorten SLA by default; no accelerated target was supplied. Existing tickets retain their original calendar and revision policy.</p>
+          <button>Save policies</button>
+        </form>
+      </section>
+    </template>
+
+    <template id="tpl-set-catalog">
+      <section>
+        <h3>Material catalog &amp; SLA</h3>
+        <div class="grid">
+          <div><label for="filterCat">Project type</label><select id="filterCat" data-change="catalogRows"><option value="">All categories</option></select></div>
+          <div><label for="search">Search</label><input id="search" type="search" data-input="catalogRows" /></div>
+        </div>
+        <div class="actions"><button type="button" data-action="editMaterial" data-id="0">Add material</button></div>
+        <div id="editor"></div>
+        <p id="catalogCount"></p>
+        <div class="table"><table><thead><tr><th>Material</th><th>Project type</th><th>Days</th><th>Required information</th><th></th></tr></thead><tbody id="catalogBody"></tbody></table></div>
+      </section>
+    </template>
+    <template id="tpl-catalog-row"><tr><td data-text="name"></td><td data-text="category"></td><td data-text="days"></td><td data-text="brief"></td><td><button class="alt" data-action="editMaterial" data-text="edit"></button></td></tr></template>
+    <template id="tpl-material-editor">
+      <div class="notice">
+        <h3 data-text="title"></h3>
+        <form data-submit="saveMaterial">
+          <label for="ec">Project type</label><select id="ec"></select>
+          <label for="en">Material name</label><input id="en" required maxlength="200" />
+          <label for="ed">Lead time (blank if pending)</label><input id="ed" type="number" min="1" max="365" />
+          <label for="note">Special SLA condition / notes</label><input id="note" maxlength="300" />
+          <label for="ef">Custom fields (one per line: label | required or optional | text/date/number/url)</label>
+          <textarea id="ef" class="tall"></textarea>
+          <div class="actions"><button>Save material</button><button type="button" class="alt" data-action="closeEditor" data-target="editor">Cancel</button><button type="button" class="danger" id="delMat" data-action="deleteMaterial" hidden>Delete material</button></div>
+        </form>
+      </div>
+    </template>
+
+    <template id="tpl-set-calendar">
+      <section>
+        <h3>Business calendar</h3>
+        <form data-submit="saveCalendar">
+          <p>Working days (24-hour eligible days for prototype; exact office hours pending confirmation).</p>
+          <label class="check"><input type="checkbox" id="day0" /> Sunday</label>
+          <label class="check"><input type="checkbox" id="day1" /> Monday</label>
+          <label class="check"><input type="checkbox" id="day2" /> Tuesday</label>
+          <label class="check"><input type="checkbox" id="day3" /> Wednesday</label>
+          <label class="check"><input type="checkbox" id="day4" /> Thursday</label>
+          <label class="check"><input type="checkbox" id="day5" /> Friday</label>
+          <label class="check"><input type="checkbox" id="day6" /> Saturday</label>
+          <label for="holidays">Holidays (YYYY-MM-DD, one per line)</label>
+          <textarea id="holidays"></textarea>
+          <button>Save calendar</button>
+        </form>
+      </section>
+    </template>
+
+    <template id="tpl-set-lists">
+      <section>
+        <h3>Master lists</h3>
+        <form data-submit="saveLists">
+          <label for="categories">Project types (one per line; existing names retained)</label><textarea id="categories" class="tall"></textarea>
+          <label for="departments">Departments (one per line)</label><textarea id="departments"></textarea>
+          <label for="reasons">Hold reasons (one per line)</label><textarea id="reasons"></textarea>
+          <button>Save lists</button>
+        </form>
+      </section>
+    </template>
+
+    <!-- ---------- User management ---------- -->
+    <template id="tpl-users">
+      <div class="page-head">
+        <div><h1>User management</h1><p class="muted" id="usersSub">Manage who can use LeadsDesk. Only administrators can add accounts.</p></div>
+        <div class="page-actions"><button data-action="editUser" data-id="" data-perm="users.create"><svg class="ico" aria-hidden="true"><use href="#i-user-plus" /></svg>Add user</button></div>
+      </div>
+      <section data-block="pending" class="todo" hidden>
+        <div class="sec-head"><h2>Waiting for approval <span class="count" data-text="pendingCount"></span></h2></div>
+        <p class="hint">These accounts cannot sign in yet. The role is set when the account is approved (Marketing = Employee, others = Requestor); you can change it afterwards.</p>
+        <div class="applicants" data-slot="applicants"></div>
+      </section>
+      <div id="userEditor"></div>
+      <section>
+        <div class="sec-head"><h2>All users</h2></div>
+        <div class="toolbar">
+          <div class="search"><svg class="ico" aria-hidden="true"><use href="#i-search" /></svg><input id="uq" type="search" placeholder="Search name, email, position" aria-label="Search users" data-input="userFilter" /></div>
+          <select id="ufRole" data-change="userFilter" aria-label="Role"></select>
+          <select id="ufStatus" data-change="userFilter" aria-label="Status"></select>
+        </div>
+        <p class="muted" id="ucount" aria-live="polite"></p>
+        <div class="table"><table><thead><tr><th>Name</th><th>Position</th><th>Role</th><th>Department</th><th>Status</th><th></th></tr></thead><tbody id="userRows"></tbody></table></div>
+      </section>
+      <section>
+        <h2>Role permissions</h2>
+        <details>
+          <summary>Show what each role can do</summary>
+          <div class="table"><table><thead><tr id="matrixHead"><th>Permission</th></tr></thead><tbody id="matrixRows"></tbody></table></div>
+        </details>
+      </section>
+      <section id="auditSection" data-perm="audit.view">
+        <h2>Access log (latest 50)</h2>
+        <div class="table"><table><thead><tr><th>When</th><th>User</th><th>Event</th><th>Detail</th></tr></thead><tbody id="auditRows"></tbody></table></div>
+      </section>
+    </template>
+    <template id="tpl-user-editor">
+      <section class="notice">
+        <h2 data-text="title"></h2>
+        <form data-submit="saveUser">
+          <div class="grid">
+            <div><label for="un">Full name *</label><input id="un" required maxlength="100" /></div>
+            <div><label for="uu">Email address *</label><input id="uu" type="email" required maxlength="190" autocomplete="off" placeholder="name@company.com" /></div>
+            <div><label for="up">Position / job title</label><input id="up" maxlength="100" placeholder="e.g. Sales Executive" /></div>
+            <div><label for="ud">Department *</label><select id="ud" data-change="userDept"></select></div>
+            <div><label for="ur">Role *</label><select id="ur" required></select></div>
+            <div><label for="us">Status</label><select id="us"><option value="1">Active</option><option value="0">Inactive</option></select></div>
+            <div><label for="upw" id="upwLabel">Password *</label><input id="upw" type="password" autocomplete="new-password" minlength="8" /></div>
+          </div>
+          <p class="muted" data-block="roleNote" hidden>Only an administrator can change a role.</p>
+          <p class="muted" data-block="selfNote" hidden>You cannot change your own role or status. Ask another administrator.</p>
+          <p class="muted" data-block="pwNote" hidden>Leave the password blank to keep the current one. Entering one resets it.</p>
+          <div class="actions"><button>Save user</button><button type="button" class="alt" data-action="closeEditor" data-target="userEditor">Cancel</button><button type="button" class="danger-outline" data-action="deleteUser" data-block="deleteBtn" hidden>Delete account</button></div>
+        </form>
+      </section>
+    </template>
+
+    <!-- ---------- UAT feedback ---------- -->
+    <template id="tpl-feedback">
+      <div class="page-head"><div><h1>UAT feedback</h1><p class="muted">Test the system and record your results.</p></div></div>
+      <section>
+        <h2>Marketing UAT checklist</h2>
+        <p>Record pass, fail or change request for each requirement. Export results and send to IT.</p>
+        <form data-submit="saveFeedback">
+          <label for="tester">Tester name</label><input id="tester" required maxlength="100" />
+          <div id="testRows"></div>
+          <button>Save feedback</button>
+        </form>
+        <div class="actions" data-perm="data.export"><button class="alt" data-action="exportData">Export all test results / configuration</button></div>
+      </section>
+      <section>
+        <h3>Feedback history</h3>
+        <div class="table"><table><thead><tr><th>Saved</th><th>Tester</th><th>Submitted by</th><th>Pass</th><th>Fail</th><th>Change requested</th><th>Not tested</th></tr></thead><tbody id="fbHistory"></tbody></table></div>
+      </section>
+      <section data-perm="system.manage">
+        <h3>Test clock</h3>
+        <p>Use simulated dates to test deadlines, hold time and monthly quota without waiting. Set time forward only while testing active tickets.</p>
+        <input id="clock" type="datetime-local" />
+        <div class="actions">
+          <button data-action="setClock">Set test clock</button>
+          <button class="alt" data-action="useRealTime">Use real time</button>
+          <button class="danger" data-action="resetDemo">Reset demo</button>
+        </div>
+      </section>
+    </template>
+    <template id="tpl-test-row">
+      <div class="grid"><div><label data-for="result"><span data-text="label"></span></label><select data-role="result"></select></div><div><label data-for="remark">Remarks</label><input data-role="remark" maxlength="500" /></div></div>
+    </template>
+
+    <!-- ---------- Dashboards ---------- -->
+    <template id="tpl-dashboard">
+      <div class="tabs dash-switch" id="dashSwitch" role="group" aria-label="Dashboard view" hidden>
+        <button data-action="setDash" data-view="admin" data-perm="dashboard.admin">Administrator dashboard</button>
+        <button data-action="setDash" data-view="employee" data-perm="dashboard.employee">Employee dashboard</button>
+        <button data-action="setDash" data-view="requestor" data-perm="dashboard.requestor">My requests dashboard</button>
+      </div>
+      <div id="dashBody"></div>
+    </template>
+
+    <template id="tpl-dash-requestor">
+      <div class="dash dash-requestor">
+        <div class="hero">
+          <div><h1>My requests</h1><p>Welcome back<span data-text="first"></span>. Submit marketing requests and follow each one from validation to completion.</p></div>
+          <button class="cta" data-action="go" data-page="New Request" data-perm="ticket.create"><svg class="ico" aria-hidden="true"><use href="#i-plus" /></svg>New Request</button>
+        </div>
+        <div class="alert" role="status" data-block="attention" hidden><b>Needs my response</b><span data-text="attentionText"></span><div class="alert-links" data-slot="attentionLinks"></div></div>
+        <div data-slot="stats"></div>
+        <section>
+          <div class="sec-head"><h2>Request status tracking</h2><span class="muted" data-text="openCount"></span><button type="button" class="alt" data-action="go" data-page="Usage">Rush &amp; revision usage</button><button type="button" class="alt" data-action="showOverdue">Show overdue requests</button></div>
+          <div data-slot="tracking"></div>
+        </section>
+        <section>
+          <div class="sec-head"><h2>Recent submitted requests</h2><button class="alt" data-action="go" data-page="Tickets">View all my requests</button></div>
+          <div data-slot="recent"></div>
+          <div class="actions" data-block="firstRequest" hidden><button data-action="go" data-page="New Request" data-perm="ticket.create">Create your first request</button></div>
+        </section>
+      </div>
+    </template>
+
+    <template id="tpl-dash-employee">
+      <div class="dash dash-employee">
+        <div class="dash-head">
+          <div><h1>Employee dashboard</h1><p class="muted">Process and monitor marketing requests across the organization.</p></div>
+          <button type="button" data-action="go" data-page="New Request" data-perm="ticket.create"><svg class="ico" aria-hidden="true"><use href="#i-plus" /></svg>New request</button>
+        </div>
+        <section class="todo" data-block="todo" hidden>
+          <div class="sec-head"><h2>Needs your action</h2><span class="muted" data-text="todoCount"></span></div>
+          <div class="alert" role="status" data-block="pendingClaim" hidden><b>Pending Requests</b><span data-text="pendingClaimText"></span><div class="alert-links"><button type="button" data-action="go" data-page="Pending Requests">Open Pending Requests</button></div></div>
+          <div data-slot="todoList"></div>
+          <div class="actions" data-block="todoActions" hidden>
+            <button type="button" data-action="nextAction">Process the oldest request<svg class="ico" aria-hidden="true"><use href="#i-arrow-right" /></svg></button>
+            <button type="button" class="alt" data-action="showActionList">See all that need action</button>
+          </div>
+        </section>
+        <div data-slot="stats"></div>
+        <section><div class="sec-head"><h2>Request statistics</h2></div><div data-slot="kpis"></div></section>
+        <div class="dash-grid">
+          <section><h2>Requests by status</h2><div data-slot="statusChart"></div></section>
+          <section><h2>Requests by category</h2><div data-slot="categoryBars"></div></section>
+        </div>
+        <div class="dash-grid">
+          <section><h2>Submitted vs completed</h2><p class="muted sec-sub">Last 6 months</p><div data-slot="trend"></div></section>
+          <section><h2>Requests by department</h2><div data-slot="departmentBars"></div></section>
+        </div>
+        <section id="dashExplorer">
+          <div class="sec-head"><h2>Search and filter requests</h2></div>
+          <div class="filters">
+            <div><label for="dq">Search</label><input id="dq" type="search" placeholder="ID, title, material, requester" data-input="dashFilter" /></div>
+            <div><label for="dstatus">Status</label><select id="dstatus" data-change="dashFilter"><option value="">All statuses</option></select></div>
+            <div><label for="dcat">Category</label><select id="dcat" data-change="dashFilter"><option value="">All categories</option></select></div>
+            <div><label for="ddep">Department</label><select id="ddep" data-change="dashFilter"><option value="">All departments</option></select></div>
+            <div class="filter-actions">
+              <label class="check"><input id="dover" type="checkbox" data-change="dashFilter" /> Overdue only</label>
+              <button type="button" class="alt" data-action="clearDashFilter">Clear filters</button>
+            </div>
+          </div>
+          <p class="muted" id="dcount" aria-live="polite"></p>
+          <div id="dashRows" class="rqlist"></div>
+          <p class="empty" id="dempty" hidden>No requests match these filters.</p>
+          <div class="actions">
+            <button type="button" class="alt" id="dshowall" data-action="toggleDashAll">Show all requests</button>
+            <button type="button" data-action="go" data-page="Tickets">Open the full request list</button>
+            <button type="button" class="alt" data-action="go" data-page="Analytics" data-perm="analytics.view">Open analytics</button>
+          </div>
+        </section>
+      </div>
+    </template>
+
+    <template id="tpl-dash-admin">
+      <div class="dash dash-admin">
+        <div class="dash-head"><div><h1>Marketing service desk</h1><p class="muted">Administrator dashboard: requests, people and service levels at a glance.</p></div></div>
+        <div class="alert" role="status" data-block="pendingUsers" hidden><b>Sign-ups waiting for approval</b><span data-text="pendingText"></span><div class="alert-links"><button type="button" data-action="go" data-page="User Management">Review sign-ups</button></div></div>
+        <div data-slot="stats"></div>
+        <div class="dash-grid">
+          <section><h2>Request analytics</h2><p class="muted sec-sub">Requests by status</p><div data-slot="statusChart"></div></section>
+          <section><h2>Submitted vs completed</h2><p class="muted sec-sub">Last 6 months</p><div data-slot="trend"></div></section>
+        </div>
+
+        <section>
+          <div class="sec-head"><h2>SLA monitoring</h2><span class="muted" data-text="atRiskNote"></span></div>
+          <div class="sla-top">
+            <div class="sla-score"><div class="sla-big" data-text="slaRate"></div><div class="muted" data-text="slaRateNote"></div></div>
+            <div class="sla-facts">
+              <div><b data-text="slaAvg"></b><span class="muted">Average time to complete</span></div>
+              <div><b data-text="slaWaiting"></b><span class="muted" data-text="slaWaitingNote"></span></div>
+              <div><b data-text="slaActive"></b><span class="muted">Active requests</span></div>
+            </div>
+          </div>
+          <div class="stack" role="img" data-slot="slaStack"></div>
+          <ul class="legend inline" data-slot="slaLegend"></ul>
+          <div class="sec-head"><h3>Needs attention</h3><button type="button" class="alt" data-action="showOverdue">Show overdue requests</button></div>
+          <div data-slot="slaAttention"></div>
+          <p class="muted" data-block="slaMore" hidden><span data-text="slaMoreText"></span> <button class="alt" data-action="go" data-page="Tickets">See all requests</button></p>
+        </section>
+
+        <section>
+          <div class="sec-head"><h2>Request category statistics</h2></div>
+          <div class="table"><table><thead><tr><th>Category</th><th>Total</th><th>Active</th><th>Completed</th><th>Overdue</th><th>Share of requests</th></tr></thead><tbody data-slot="categoryRows"></tbody></table></div>
+        </section>
+
+        <section>
+          <div class="sec-head"><h2>User activity</h2><button class="alt" data-action="go" data-page="User Management" data-perm="users.view">Manage users</button></div>
+          <p class="muted sec-sub" data-text="roleCounts"></p>
+          <div class="mini-stats">
+            <div><b data-text="signIns"></b><span class="muted">Sign-ins, last 7 days</span></div>
+            <div><b data-text="denied"></b><span class="muted">Denied attempts, last 7 days</span></div>
+          </div>
+          <div class="table"><table><thead><tr><th>User</th><th>Role</th><th>Requests</th><th>Last sign-in</th></tr></thead><tbody data-slot="userRows"></tbody></table></div>
+          <p class="muted" data-text="userMore"></p>
+        </section>
+
+        <section>
+          <div class="sec-head"><h2>System management</h2></div>
+          <div class="shortcuts">
+            <button type="button" class="shortcut" data-perm="ticket.manage" data-action="go" data-page="Tickets"><svg class="ico" aria-hidden="true"><use href="#i-list" /></svg><span><b>Manage requests</b><span class="muted">Validate, update, hold and close</span></span></button>
+            <button type="button" class="shortcut" data-perm="users.view" data-action="go" data-page="User Management"><svg class="ico" aria-hidden="true"><use href="#i-users" /></svg><span><b>Users and roles</b><span class="muted">Add users, assign roles, access log</span></span></button>
+            <button type="button" class="shortcut" data-perm="settings.policies" data-action="goSetting" data-setting="Policies"><svg class="ico" aria-hidden="true"><use href="#i-shield" /></svg><span><b>SLA and rush policies</b><span class="muted">Rush limits and revision rounds</span></span></button>
+            <button type="button" class="shortcut" data-perm="settings.catalog" data-action="goSetting" data-setting="Catalog"><svg class="ico" aria-hidden="true"><use href="#i-layers" /></svg><span><b>Material catalog</b><span class="muted">Forms, fields and lead times</span></span></button>
+            <button type="button" class="shortcut" data-perm="settings.calendar" data-action="goSetting" data-setting="Calendar"><svg class="ico" aria-hidden="true"><use href="#i-calendar" /></svg><span><b>Business calendar</b><span class="muted">Working days and holidays</span></span></button>
+            <button type="button" class="shortcut" data-perm="settings.lists" data-action="goSetting" data-setting="Master Lists"><svg class="ico" aria-hidden="true"><use href="#i-tag" /></svg><span><b>Master lists</b><span class="muted">Categories, departments, hold reasons</span></span></button>
+            <button type="button" class="shortcut" data-perm="analytics.view" data-action="go" data-page="Analytics"><svg class="ico" aria-hidden="true"><use href="#i-chart" /></svg><span><b>Analytics</b><span class="muted">Rush usage and requester activity</span></span></button>
+            <button type="button" class="shortcut" data-perm="data.export" data-action="exportData"><svg class="ico" aria-hidden="true"><use href="#i-download" /></svg><span><b>Export data</b><span class="muted">Download results and configuration</span></span></button>
+            <button type="button" class="shortcut" data-perm="system.manage" data-action="go" data-page="UAT Feedback"><svg class="ico" aria-hidden="true"><use href="#i-clock" /></svg><span><b>Test clock and reset</b><span class="muted">Simulate dates, reset the demo</span></span></button>
+          </div>
+        </section>
+      </div>
+    </template>
+
+    <!-- Scripts (classic, load order matters). No inline scripts: the CSP forbids them. -->
+    <script src="js/core/theme.js"></script>
+    <script src="js/core/state.js"></script>
+    <script src="js/core/utils.js"></script>
+    <script src="js/core/api.js"></script>
+    <script src="js/core/ui.js"></script>
+    <script src="js/core/permissions.js"></script>
+    <script src="js/core/sla.js"></script>
+    <script src="js/core/navigation.js"></script>
+    <script src="js/features/account.js"></script>
+    <script src="js/features/dashboard.js"></script>
+    <script src="js/features/requests.js"></script>
+    <script src="js/features/tickets.js"></script>
+    <script src="js/features/pending.js"></script>
+    <script src="js/features/analytics.js"></script>
+    <script src="js/features/usage.js"></script>
+    <script src="js/features/settings.js"></script>
+    <script src="js/features/catalog-admin.js"></script>
+    <script src="js/features/users.js"></script>
+    <script src="js/features/feedback.js"></script>
+    <script src="js/features/auth.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
