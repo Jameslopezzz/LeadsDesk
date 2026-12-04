@@ -1,0 +1,2 @@
+# Never serve these files to browsers.
+Require all denied

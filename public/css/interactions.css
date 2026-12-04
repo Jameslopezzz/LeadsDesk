@@ -1,0 +1,52 @@
+/* Interactions: hover, press and focus feedback, gentle motion */
+body, header, nav, section, .panel, .stat, input, select, textarea, button, .rq, .trk, .rolecard, .pill, .status, .tag {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+/* Buttons */
+button:hover { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14); }
+button:active { transform: translateY(0) scale(0.98); box-shadow: none; }
+button:disabled { opacity: 0.55; cursor: not-allowed; transform: none; box-shadow: none; }
+button.cta:hover { box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28); transform: translateY(-2px); }
+nav button.navlink:hover, button.legend-btn:hover, button.hbar:hover, .theme-btn:hover { box-shadow: none; transform: none; }
+nav button.navlink { transition: background-color 0.15s, padding-left 0.15s, color 0.15s; }
+nav button.navlink:hover { padding-left: 16px; color: var(--p); }
+nav button.navlink.active:hover { padding-left: 12px; }
+.theme-btn:hover { transform: rotate(18deg); }
+
+/* Cards and rows */
+.stat, button.shortcut, .trk, .rolecard { cursor: default; }
+.stat:hover, .trk:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14); }
+button.shortcut { cursor: pointer; }
+button.shortcut:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14); }
+.rolecard:hover { border-color: var(--p); transform: translateY(-2px); }
+.rq { padding-left: 8px; padding-right: 8px; margin: 0 -8px; border-radius: 8px; }
+.rq:hover { background: var(--p-soft); }
+tbody tr:hover td { background: var(--p-soft); }
+.rq[data-action] { cursor: pointer; }
+.chip:hover, .tabs button:hover, .userchip:hover, .hdr-btn:hover, .pw-toggle:hover { box-shadow: none; }
+.hb-fill, .share-fill, .tbar, .stack-seg { transition: width 0.5s ease, height 0.5s ease, opacity 0.2s; }
+.hbar:hover .hb-fill, .tbar:hover { filter: brightness(1.12); }
+
+/* Inputs */
+input:hover, select:hover, textarea:hover { border-color: var(--p); }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--p); box-shadow: 0 0 0 3px color-mix(in srgb, var(--p) 25%, transparent); }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* Softer reading experience */
+.empty { background: var(--surface-2); color: var(--mu); border-color: var(--empty-bd); }
+.stat-label, .stat-note { color: var(--mu); }
+.stat-value { color: var(--tx); }
+th { color: var(--mu); }
+
+/* Page entrance */
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+main > * { animation: rise 0.35s ease both; }
+main > *:nth-child(2) { animation-delay: 0.05s; }
+main > *:nth-child(3) { animation-delay: 0.1s; }
+main > *:nth-child(4) { animation-delay: 0.15s; }
+#toast { animation: rise 0.25s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; transform: none !important; }
+}

@@ -1,0 +1,166 @@
+/* Layout: header, role sidebar, main container, panels, grid, action rows */
+header {
+  background: var(--teal-900);
+  color: var(--hdr-tx);
+  border-bottom: 3px solid var(--y);
+  padding: 10px 24px;
+  min-height: var(--hdr);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+header .brand {
+  flex: 1;
+  min-width: 0;
+}
+header h2 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.25;
+}
+header small {
+  display: block;
+  color: var(--hdr-mu);
+}
+.menu-btn {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--hdr-line);
+  color: var(--hdr-tx);
+  padding: 8px;
+  line-height: 0;
+}
+.menu-btn .ico {
+  width: 22px;
+  height: 22px;
+}
+
+.shell {
+  display: flex;
+  align-items: flex-start;
+}
+nav {
+  flex: none;
+  width: 248px;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+  padding: 16px 12px;
+  position: sticky;
+  top: var(--hdr);
+  height: calc(100vh - var(--hdr));
+  overflow-y: auto;
+}
+body:not(.signed-in) nav,
+#navscrim {
+  display: none;
+}
+.nav-who {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 10px 14px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.nav-role {
+  font-weight: 700;
+  color: var(--p);
+}
+.nav-name {
+  color: var(--muted);
+  font-size: 13px;
+}
+.nav-group {
+  margin-bottom: 14px;
+}
+.nav-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 4px 10px;
+}
+nav button.navlink {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 42px;
+  text-align: left;
+  background: transparent;
+  color: var(--tx);
+  font-weight: 500;
+  padding: 10px 12px;
+  margin-bottom: 2px;
+}
+.nav-badge {
+  margin-left: auto;
+  background: var(--y);
+  color: #26302b;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 1px 8px;
+  min-width: 22px;
+  text-align: center;
+}
+.nav-foot {
+  border-top: 1px solid var(--line);
+  margin-top: 8px;
+  padding-top: 10px;
+}
+nav button.navlink:hover {
+  background: var(--teal-100);
+}
+nav button.navlink.active {
+  background: var(--p-tint);
+  color: var(--p);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--y);
+}
+.ico {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+main {
+  flex: 1;
+  min-width: 0;
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 24px;
+}
+section,
+.panel {
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+section > h2:first-child,
+section > .sec-head:first-child h2 { font-size: 18px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
