@@ -1,0 +1,10 @@
+# Project root: only /public is meant to be reached from a browser.
+Options -Indexes
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^$ public/ [R=302,L]
+</IfModule>
+# Block everything that is not the public web root (source code, SQL dump, uploads, .env).
+<FilesMatch "^(\.env.*|README\.md|.*\.sql|.*\.log)$">
+  Require all denied
+</FilesMatch>
