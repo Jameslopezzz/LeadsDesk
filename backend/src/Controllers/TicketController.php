@@ -234,8 +234,17 @@ final class TicketController
             $t['closed'] = $now;
             $comment .= ' | Approved by ' . $approver;
         }
-        $t['status'] = $n;
+        if ($t['status'] === 'Revision') { /* leaving Revision always ends the revision pause */
+            Tickets::endRevisionPause($t, $now);
+        }
         $t['responded'] = null;
+        if ($n === 'Revision') {
+            Tickets::enterRevision($t, $now, $t['status'] === 'On Hold');
+            if (empty($t['responded'])) {
+                $comment .= ' | SLA clock paused until the requester sends the revision';
+            }
+        }
+        $t['status'] = $n;
         $t['history'][] = Tickets::entry($now, $n, $comment, $user);
         $c->audit('ticket.transition', $t['id'] . ' -> ' . $n);
         return $this->save($t);
@@ -314,6 +323,7 @@ final class TicketController
         $now = $this->iso();
         $t['attachments'] = array_merge($t['attachments'], $names);
         $t['responded'] = $now;
+        Tickets::answerRevision($t, $now);
         $t['history'][] = Tickets::entry($now, 'Revision response', $comment, $this->c->user, ['attachments' => $names]);
         return $this->save($t);
     }

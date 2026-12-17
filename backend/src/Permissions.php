@@ -37,6 +37,8 @@ final class Permissions
         'ticket.respond.own'   => 'Respond to a revision request on own request',
         'ticket.manage'        => 'Process requests: validate, update, hold, send for revision / approval, triage and close',
         'ticket.approve'       => 'Approve and close requests (Marketing Supervisor or Administrator only; employees can only send a request For Approval)',
+        'sla.ratings.view'     => 'See the SLA rating of every Marketing employee (Marketing Supervisor or Administrator)',
+        'sla.ratings.edit'     => 'Adjust an employee SLA rating, with a reason (Marketing Supervisor only)',
         'ticket.reassign'      => 'Reassign the owner of a request',
         'ticket.claim'         => 'See the Pending Requests tab and claim requests',
         'ticket.takeover'      => 'Process a request that another employee has claimed',
@@ -73,7 +75,7 @@ final class Permissions
                Administrator roles is also kept with the Administrator, otherwise a supervisor could promote
                someone to admin and so get accounts created anyway. */
             'supervisor' => array_values(array_diff(array_keys(self::REGISTRY), ['users.create', 'users.roles', 'users.delete', 'users.manage'])),
-            'admin' => array_keys(self::REGISTRY),
+            'admin' => array_values(array_diff(array_keys(self::REGISTRY), ['sla.ratings.edit'])),
             default => [],
         };
     }
@@ -93,7 +95,7 @@ final class Permissions
             && !empty($user['active'])
             && isset(self::REGISTRY[$perm])
             && in_array($perm, self::grants((string) $user['role']), true)
-            && ($perm !== 'ticket.approve' || self::mayApprove($user));
+            && (!in_array($perm, ['ticket.approve', 'sla.ratings.view', 'sla.ratings.edit'], true) || self::mayApprove($user));
     }
 
     /* Approving and closing: an Administrator, or a Supervisor who belongs to the Marketing department. */

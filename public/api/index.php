@@ -47,6 +47,8 @@ $routes = [
     ['POST', '/users/{id}/approve',      C\UserController::class,      'approve',        false],
     ['POST', '/users/{id}/reject',       C\UserController::class,      'reject',         false],
 
+    ['PUT',  '/staff/{id}/sla-rating',   C\SlaRatingController::class, 'save',           false],
+
     ['POST', '/feedback',                C\FeedbackController::class,  'save',           false],
 
     ['PUT',  '/system/clock',            C\SystemController::class,    'clock',          false],

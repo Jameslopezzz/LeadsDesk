@@ -31,10 +31,14 @@ function remaining(t) {
   }
   return t.target * 86400000 - used;
 }
+/* The clock is stopped: On Hold, or waiting for the requester to send a revision back. */
+function slaPaused(t) {
+  return t.status === "On Hold" || (t.status === "Revision" && t.holds.some((h) => h.type === "revision" && !h.end));
+}
 function due(t) {
   let r = remaining(t);
   if (r === null) return "Not started";
-  if (t.status === "On Hold") return "Paused";
+  if (slaPaused(t)) return "Paused";
   if (r < 0) return "Overdue by " + (-r / 86400000).toFixed(2) + " working days";
   let d = new Date(t.closed || iso());
   while (r > 0) {

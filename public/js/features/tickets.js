@@ -224,7 +224,7 @@ const NEXT_LABEL = {
   "In Progress": "In Progress — start or continue the work",
   "For Approval": "For Approval — the work is done",
   Closed: "Closed — approved and complete",
-  Revision: "Revision — ask the requester for changes",
+  Revision: "Revision — return to the requester (pauses the SLA clock)",
   "On Hold": "On Hold — pause the SLA clock for a set time",
 };
 const NEXT_ORDER = ["In Progress", "For Approval", "Closed", "Revision", "On Hold"];
@@ -243,8 +243,8 @@ function processHint(t) {
     }
     case "Revision":
       return t.responded
-        ? "The requester has responded. Read their reply in the activity history, then continue the work."
-        : "Waiting for the requester to respond. You can still continue the work or send it For Approval.";
+        ? "The requester has responded and the SLA clock is running again. Read their reply in the activity history, then continue the work."
+        : "The SLA clock is paused while the requester works on the revision. If you continue the work or send it For Approval, the clock starts again.";
     case "For Approval":
       return can("ticket.approve")
         ? "Waiting for sign-off. Close it with the named approver, or send it back for a Revision."
@@ -348,9 +348,23 @@ function ticketDetail(t) {
       show(item, "files", !!files);
       hist.append(item);
     });
+  /* Every account that can open the request sees these once it is closed. */
+  if (t.status === "Closed" && t.closed) {
+    fill(d, { timeReported: militaryTime(t.created), timeResolved: militaryTime(t.closed), totalDuration: totalDuration(t.created, t.closed) });
+    ["reported", "resolved", "duration"].forEach((n) => show(d, n, true));
+  }
   return d;
 }
 
+/* Closed request overview: when it was reported and resolved (24-hour clock) and how long it took in total. */
+const militaryTime = (x) =>
+  new Date(x).toLocaleString("en-PH", { month: "short", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+function totalDuration(from, to) {
+  const min = Math.max(0, Math.floor((new Date(to) - new Date(from)) / 60000)),
+    d = Math.floor(min / 1440),
+    h = Math.floor((min % 1440) / 60);
+  return `${d ? d + "d " : ""}${String(h).padStart(2, "0")}h ${String(min % 60).padStart(2, "0")}m`;
+}
 /* Shows the extra inputs that depend on the chosen next status. `root` is the page or the fragment. */
 function syncTransitionExtra(root = document) {
   const n = root.getElementById("next")?.value;

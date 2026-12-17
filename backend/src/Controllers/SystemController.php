@@ -41,6 +41,7 @@ final class SystemController
         $c->db->run('DELETE FROM tickets');
         $c->db->run('DELETE FROM feedback');
         $c->db->run('UPDATE ticket_counter SET n = 0 WHERE id = 1');
+        $c->db->run("DELETE FROM settings WHERE setting_key LIKE 'sla\\_adj:%'");
         foreach (['days', 'holidays', 'rush_limit', 'revisions', 'test_now'] as $k) {
             $c->settings()->set($k, Settings::DEFAULTS[$k]);
         }

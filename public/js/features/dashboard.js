@@ -49,7 +49,7 @@ const statusPill = (s) =>
 
 function isOverdue(t) {
   const r = remaining(t);
-  return r !== null && r < 0 && t.status !== "Closed" && t.status !== "On Hold";
+  return r !== null && r < 0 && t.status !== "Closed" && !slaPaused(t);
 }
 
 /* SLA health of a set of requests. */
@@ -59,7 +59,7 @@ function slaSummary(list) {
     attention = [];
   active.forEach((t) => {
     const r = remaining(t);
-    if (t.status === "On Hold") seg.paused++;
+    if (slaPaused(t)) seg.paused++;
     else if (r === null) seg.notStarted++;
     else if (r < 0) {
       seg.overdue++;
@@ -216,7 +216,9 @@ function trackNote(t) {
     case "Pending Validation":
       return ["", "Waiting for Marketing to validate your request."];
     case "Revision":
-      return ["warn", "Marketing asked for a revision. Open the request to respond."];
+      return slaPaused(t)
+        ? ["warn", "Marketing asked for a revision. The SLA clock is paused until you send it back."]
+        : ["", "Your revision was sent. Marketing will continue the work."];
     case "On Hold":
       return ["", "On hold. The SLA clock is paused until it resumes."];
     case "For Approval":
@@ -284,7 +286,6 @@ function kpiStrip(list) {
     [
       ["Completion rate", list.length ? pct(done, list.length) + "%" : "—", `${done} of ${list.length} closed`, ""],
       ["Average time to complete", s.avgDays === null ? "—" : s.avgDays.toFixed(1) + " days", "Calendar days, closed requests", ""],
-      ["Closed within SLA", s.rate === null ? "—" : s.rate + "%", s.measured ? `${s.met} of ${s.measured} measured` : "No measured requests yet", ""],
       ["Submitted this month", list.filter((t) => month(t.created) === m).length, "", ""],
       ["Rush this month", list.filter((t) => t.rush && month(t.created) === m).length, "", ""],
     ],
@@ -326,6 +327,7 @@ function employeeDashboard() {
     ["Overdue", overdue, overdue ? "Past SLA target" : "Nothing past SLA", overdue ? "danger" : ""],
   ]));
   setHTML(d, "kpis", kpiStrip(list));
+  setHTML(d, "slaRatings", slaRatingsSection());
   setHTML(d, "statusChart", statusChart(list, true));
   setHTML(d, "categoryBars", categoryBars(list, true));
   setHTML(d, "trend", trendChart(list));
@@ -464,8 +466,6 @@ function fillSla(d, list) {
     ];
   fill(d, {
     atRiskNote: `At risk = ${Math.round(AT_RISK_SHARE * 100)}% or less of the target time left`,
-    slaRate: s.rate === null ? "—" : s.rate + "%",
-    slaRateNote: s.measured ? `of closed requests met their SLA (${s.met} of ${s.measured})` : "No closed requests to measure yet",
     slaAvg: s.avgDays === null ? "—" : s.avgDays.toFixed(1) + " days",
     slaWaiting: s.waiting,
     slaWaitingNote: `Awaiting validation${s.oldest !== null ? ` (oldest ${s.oldest.toFixed(1)} days)` : ""}`,
@@ -516,6 +516,7 @@ function adminDashboard() {
   setHTML(d, "statusChart", statusChart(list, false));
   setHTML(d, "trend", trendChart(list));
   fillSla(d, list);
+  setHTML(d, "slaRatings", slaRatingsSection());
   setHTML(d, "categoryRows", categoryRows(list));
   fillUsers(d);
   return d;

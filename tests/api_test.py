@@ -91,7 +91,9 @@ ck('resume only to previous status',emp.call('POST',f'/tickets/{tid}/transition'
 c,d=emp.call('POST',f'/tickets/{tid}/transition',{'next':'In Progress','comment':'resume'}); ck('resume ok & hold closed',c==200 and d['ticket']['holds'][0]['end'],d)
 for i in (1,2):
     c,d=emp.call('POST',f'/tickets/{tid}/transition',{'next':'Revision','comment':'rev%d'%i}); ck(f'revision {i}',c==200 and d['ticket']['revision']==i,d)
+    ck(f'revision {i} stops the SLA clock',d['ticket']['holds'][-1].get('type')=='revision' and d['ticket']['holds'][-1]['end'] is None,d)
     c,d=req.call('POST',f'/tickets/{tid}/respond',{'comment':'done','attachments':['v2.pdf']}); ck(f'requestor responds {i}',c==200,d)
+    ck(f'response {i} restarts the SLA clock',d['ticket']['holds'][-1]['end'] is not None,d)
     c,d=emp.call('POST',f'/tickets/{tid}/transition',{'next':'In Progress','comment':'back'}); 
 c,d=emp.call('POST',f'/tickets/{tid}/transition',{'next':'Revision','comment':'third'}); ck('revision limit enforced',c==422,d)
 c,d=emp.call('POST',f'/tickets/{tid}/transition',{'next':'For Approval','comment':'send'}); ck('for approval',c==200)
@@ -146,6 +148,21 @@ b=emp.call('GET','/bootstrap')[1]; x=[t for t in b['tickets'] if t['id']==t5][0]
 ck('expired hold returns to previous status and is closed',x['status']=='In Progress' and x['holds'][-1]['end']==x['holds'][-1]['until'] and x['history'][-1]['actor']=='System',x)
 c,d=emp.call('POST',f'/tickets/{t5}/transition',{'next':'On Hold','comment':'again','reason':b0['reasons'][0],'holdDays':3}); ck('can be put on hold again after the duration ended',c==200 and len(d['ticket']['holds'])==2,d)
 adm.call('PUT','/system/clock',{'now':''})
+# individual SLA ratings
+r=C(); r.login('requestor@leads.com',PW); e_=C(); e_.login('employee@leads.com',PW); s_=C(); s_.login('supervisor@leads.com',PW); a_=C(); a_.login('admin@leads.com',PW)
+staff=lambda x:x.call('GET','/bootstrap')[1]['slaStaff']
+eid=staff(e_)[0]['id']
+ck('employee sees only own SLA rating',len(staff(e_))==1,staff(e_))
+ck('supervisor and admin see staff ratings',any(x['id']==eid for x in staff(s_)) and any(x['id']==eid for x in staff(a_)))
+ck('requestor sees no ratings',staff(r)==[])
+body={'rate':90,'reason':'Supplier delay'}
+ck('employee cannot edit a rating',e_.call('PUT',f'/staff/{eid}/sla-rating',body)[0]==403)
+ck('admin cannot edit a rating',a_.call('PUT',f'/staff/{eid}/sla-rating',body)[0]==403)
+ck('rating edit needs a reason',s_.call('PUT',f'/staff/{eid}/sla-rating',{'rate':90})[0]==422)
+ck('rating must be 0-100',s_.call('PUT',f'/staff/{eid}/sla-rating',{'rate':101,'reason':'x'})[0]==422)
+c,d=s_.call('PUT',f'/staff/{eid}/sla-rating',body); ck('supervisor edits a rating',c==200 and [x for x in d['slaStaff'] if x['id']==eid][0]['adjustment']['rate']==90,d)
+ck('employee sees the edit and reason',staff(e_)[0]['adjustment']['reason']=='Supplier delay')
+c,d=s_.call('PUT',f'/staff/{eid}/sla-rating',{'reset':True}); ck('supervisor restores calculated rating',c==200 and [x for x in d['slaStaff'] if x['id']==eid][0]['adjustment'] is None,d)
 # rush & revision usage page data: own department only
 c,d=req.call('GET','/usage?month=all'); ck('usage: requestor sees own department rush and revision requests',c==200 and d['dep']=='Sales' and d['rushUsed']>=2 and any(i['id']==tid and i['revision']==2 for i in d['items']),d)
 ck('usage: requestor cannot read another department (403)',req.call('GET','/usage?dep=Marketing')[0]==403)

@@ -46,6 +46,12 @@ final class Settings
         $this->values[$key] = $value;
     }
 
+    /** Drops a value that was deleted from the table. */
+    public function forget(string $key): void
+    {
+        unset($this->values[$key]);
+    }
+
     /** Current time; honours the administrator's test clock. */
     public function now(): \DateTimeImmutable
     {

@@ -67,6 +67,50 @@ final class Tickets
         ];
     }
 
+    /* Revision pause: while a request is with the requester the SLA clock is stopped. It is stored as a hold of
+       type "revision" with no end time, so the SLA arithmetic subtracts it like any other hold. */
+    public static function endRevisionPause(array &$t, string $at): void
+    {
+        foreach ($t['holds'] as &$h) {
+            if (($h['type'] ?? '') === 'revision' && empty($h['end'])) {
+                $h['end'] = $at;
+            }
+        }
+        unset($h);
+    }
+
+    /** The requester sent the revision back: the clock starts again. */
+    public static function answerRevision(array &$t, string $at): void
+    {
+        self::endRevisionPause($t, $at);
+        for ($i = count($t['holds']) - 1; $i >= 0; $i--) {
+            if (($t['holds'][$i]['type'] ?? '') === 'revision') {
+                $t['holds'][$i]['answered'] = $at;
+                break;
+            }
+        }
+    }
+
+    /** The request moves into Revision. Coming back from On Hold, a revision that was already answered stays
+     *  answered (clock keeps running); otherwise the clock stops until the requester replies. */
+    public static function enterRevision(array &$t, string $at, bool $fromHold): void
+    {
+        if ($fromHold) {
+            for ($i = count($t['holds']) - 1; $i >= 0; $i--) {
+                $h = $t['holds'][$i];
+                if (($h['type'] ?? '') === 'revision') {
+                    if (!empty($h['answered'])) {
+                        $t['responded'] = $h['answered'];
+                        return;
+                    }
+                    break;
+                }
+            }
+        }
+        $t['responded'] = null;
+        $t['holds'][] = ['start' => $at, 'end' => null, 'type' => 'revision', 'reason' => 'Waiting for requester revision'];
+    }
+
     /** If the open hold has run its course, ends it, returns the request to the status it had before the hold and logs it.
      *  Returns true when the ticket changed (the caller saves it). The history entry is stamped with the moment the hold ended. */
     public static function expireHold(array &$t, \DateTimeImmutable $now): bool
@@ -86,7 +130,11 @@ final class Tickets
         $back = $t['beforeHold'] ?: 'In Progress';
         $t['holds'][$i]['end'] = $h['until'];
         $t['status'] = $back;
-        $t['history'][] = self::entry($h['until'], $back, 'On-hold duration ended. The SLA clock is running again; the request is back to ' . $back . '.', ['name' => 'System', 'id' => null]);
+        if ($back === 'Revision') {
+            self::enterRevision($t, $h['until'], true);
+        }
+        $note = $back === 'Revision' && empty($t['responded']) ? 'The SLA clock stays paused until the requester sends the revision' : 'The SLA clock is running again';
+        $t['history'][] = self::entry($h['until'], $back, 'On-hold duration ended. ' . $note . '; the request is back to ' . $back . '.', ['name' => 'System', 'id' => null]);
         return true;
     }
 

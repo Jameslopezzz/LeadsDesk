@@ -307,6 +307,9 @@
           <div class="fact"><span>Requester</span><b data-text="requester"></b><small class="muted" data-text="requesterSub"></small></div>
           <div class="fact"><span>Submitted</span><b data-text="submitted"></b></div>
           <div class="fact"><span>Claimed by</span><b data-text="claimedBy"></b></div>
+          <div class="fact" data-block="reported" hidden><span>Time reported</span><b data-text="timeReported"></b></div>
+          <div class="fact" data-block="resolved" hidden><span>Time resolved</span><b data-text="timeResolved"></b></div>
+          <div class="fact" data-block="duration" hidden><span>Total duration</span><b data-text="totalDuration"></b><small class="muted">Includes paused time</small></div>
         </div>
         <p><b>Reference:</b> <span data-slot="reference"></span></p>
         <p><b>Attachments:</b> <span data-text="attachments"></span></p>
@@ -380,11 +383,11 @@
 
       <section data-block="respond" hidden>
         <h2>Respond to revision request</h2>
-        <div class="warn">Marketing has requested a revision. Your response is added to the activity history.</div>
+        <div class="warn">Marketing has requested a revision. The SLA clock is paused and starts again when you send it back.</div>
         <form data-submit="respond">
           <label for="revresp">Your response *</label><textarea id="revresp" required></textarea>
           <label for="revfiles">Attach supporting files (optional)</label><input id="revfiles" type="file" multiple />
-          <div class="actions"><button>Send response</button></div>
+          <div class="actions"><button>Send revision to Marketing</button></div>
         </form>
       </section>
 
@@ -669,6 +672,7 @@
         </section>
         <div data-slot="stats"></div>
         <section><div class="sec-head"><h2>Request statistics</h2></div><div data-slot="kpis"></div></section>
+        <div data-slot="slaRatings"></div>
         <div class="dash-grid">
           <section><h2>Requests by status</h2><div data-slot="statusChart"></div></section>
           <section><h2>Requests by category</h2><div data-slot="categoryBars"></div></section>
@@ -714,7 +718,6 @@
         <section>
           <div class="sec-head"><h2>SLA monitoring</h2><span class="muted" data-text="atRiskNote"></span></div>
           <div class="sla-top">
-            <div class="sla-score"><div class="sla-big" data-text="slaRate"></div><div class="muted" data-text="slaRateNote"></div></div>
             <div class="sla-facts">
               <div><b data-text="slaAvg"></b><span class="muted">Average time to complete</span></div>
               <div><b data-text="slaWaiting"></b><span class="muted" data-text="slaWaitingNote"></span></div>
@@ -727,6 +730,8 @@
           <div data-slot="slaAttention"></div>
           <p class="muted" data-block="slaMore" hidden><span data-text="slaMoreText"></span> <button class="alt" data-action="go" data-page="Tickets">See all requests</button></p>
         </section>
+
+        <div data-slot="slaRatings"></div>
 
         <section>
           <div class="sec-head"><h2>Request category statistics</h2></div>
@@ -772,6 +777,7 @@
     <script src="js/core/navigation.js"></script>
     <script src="js/features/account.js"></script>
     <script src="js/features/dashboard.js"></script>
+    <script src="js/features/sla-ratings.js"></script>
     <script src="js/features/requests.js"></script>
     <script src="js/features/tickets.js"></script>
     <script src="js/features/pending.js"></script>

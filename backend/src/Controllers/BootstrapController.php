@@ -48,6 +48,8 @@ final class BootstrapController
             'feedback'    => [],
         ];
 
+        $out['slaStaff'] = SlaRatingController::staff($c);
+
         if ($c->can('ticket.create') || $c->can('settings.catalog')) {
             $out['catalog'] = Materials::all($db);
         }

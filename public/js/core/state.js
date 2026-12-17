@@ -21,6 +21,7 @@ const blankState = () => ({
   activity: null,
   feedback: [],
   feedbackHistory: [],
+  slaStaff: [],
   roleMatrix: {},
   registry: {},
 });
